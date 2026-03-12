@@ -1,0 +1,314 @@
+.app-container {
+  display: flex;
+  background-color: var(--front-bg-main);
+  height: calc(100vh - 64px);
+}
+
+/* Sidenav container */
+.app-sidenav {
+  width: 72px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  overflow-x: hidden;
+  background-color: var(--front-bg-sidenav);
+  border-right: 1px solid var(--front-border);
+}
+
+.app-sidenav.is-expanded {
+  width: 260px;
+}
+
+/* Header inside the Sidenav */
+.sidenav-header {
+  padding: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--front-border);
+  min-height: 64px;
+}
+
+.brand-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+  color: var(--front-accent);
+}
+
+/* Navigation Links */
+mat-nav-list {
+  padding-top: 12px;
+}
+
+mat-nav-list a.mat-list-item {
+  margin: 4px 12px;
+  width: calc(100% - 24px) !important;
+  border-radius: 8px;
+  color: var(--front-text-secondary) !important;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+  height: 40px !important;
+}
+
+mat-nav-list a.mat-list-item:hover {
+  background-color: #f3f4f6 !important;
+  color: var(--front-text-primary) !important;
+}
+
+mat-nav-list a.mat-list-item mat-icon {
+  color: var(--front-text-secondary);
+  margin-right: 16px;
+  width: 22px;
+  font-size: 22px;
+}
+
+mat-nav-list a.mat-list-item:hover mat-icon {
+  color: var(--front-text-primary);
+}
+
+mat-nav-list a.mat-list-item.active-link {
+  background-color: #eff6ff !important;
+  color: var(--front-accent) !important;
+  font-weight: 600;
+}
+
+mat-nav-list a.mat-list-item.active-link mat-icon {
+  color: var(--front-accent);
+}
+
+/* Sidenav Expansion Panels - Front Style (Minimal) */
+::ng-deep .sidenav-accordion {
+  background: transparent !important;
+  margin-top: 8px;
+}
+
+::ng-deep .sidenav-accordion mat-expansion-panel {
+  background: transparent !important;
+  color: var(--front-text-secondary) !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+::ng-deep .sidenav-accordion mat-expansion-panel-header {
+  padding: 0 24px !important;
+  height: 40px !important;
+  margin: 4px 12px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+::ng-deep .sidenav-accordion mat-expansion-panel-header:hover {
+  background: #f3f4f6 !important;
+}
+
+::ng-deep .sidenav-accordion mat-panel-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  color: var(--front-text-secondary) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+::ng-deep .sidenav-accordion mat-panel-title mat-icon {
+  color: var(--front-text-secondary) !important;
+  font-size: 20px !important;
+  width: 20px !important;
+}
+
+::ng-deep .sidenav-accordion .mat-expansion-panel-body {
+  padding: 0 !important;
+}
+
+.sub-list {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  margin-left: 36px !important;
+  border-left: 1px solid var(--front-border);
+}
+
+.sub-list a.mat-list-item {
+  margin: 2px 8px !important;
+  height: 36px !important;
+  font-size: 13px !important;
+  color: var(--front-text-secondary) !important;
+}
+
+.nav-divider {
+  height: 1px;
+  background: var(--front-border);
+  margin: 12px 20px;
+}
+
+/* Main Content Area */
+.app-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Toolbar - Pure White Front Style */
+.app-toolbar {
+  background-color: rgba(205, 212, 219, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--front-text-primary) !important;
+  border-bottom: 1px solid var(--front-border);
+  z-index: 1000;
+  height: 64px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toolbar-brand {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--front-text-primary);
+  margin-right: 32px;
+}
+
+.toolbar-search-container {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 400px;
+  border: 1px solid var(--front-border);
+  transition: all 0.2s ease;
+}
+
+.toolbar-search-container:focus-within {
+  background: white;
+  border-color: var(--front-accent);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.toolbar-search-container mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--front-text-secondary);
+}
+
+.toolbar-search-container input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: var(--front-text-primary);
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-actions button {
+  color: var(--front-text-secondary) !important;
+}
+
+.user-profile {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-left: 8px;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.user-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Main Router Outlet Container */
+.page-container {
+  padding: 24px;
+  overflow-y: auto;
+  height: calc(100vh - 64px);
+  box-sizing: border-box;
+  background-color: #fcfcfc;
+}
+
+/* Centering components icons for mini mode */
+.app-sidenav:not(.is-expanded) mat-nav-list a.mat-list-item {
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.app-sidenav:not(.is-expanded) mat-nav-list a.mat-list-item mat-icon {
+  margin-right: 0 !important;
+}
+
+.app-sidenav:not(.is-expanded) ::ng-deep .sidenav-accordion mat-expansion-panel-header {
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.app-sidenav:not(.is-expanded) ::ng-deep .sidenav-accordion mat-panel-title {
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+.app-sidenav:not(.is-expanded) ::ng-deep .sidenav-accordion mat-panel-title mat-icon {
+  margin-right: 0 !important;
+}
+
+/* Autocomplete Search Options */
+.search-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.search-option mat-icon {
+  color: var(--front-text-secondary);
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.option-name {
+  font-weight: 500;
+  color: var(--front-text-primary);
+  flex-grow: 1;
+}
+
+.option-plate {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+::ng-deep .mat-autocomplete-panel {
+  border-top: none !important;
+  border-radius: 0 0 12px 12px !important;
+  margin-top: 0 !important;
+  border: 1px solid var(--front-border) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  background: white !important;
+}
+
+::ng-deep .mat-option {
+  height: 48px !important;
+  line-height: 48px !important;
+}

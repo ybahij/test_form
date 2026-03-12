@@ -1,0 +1,131 @@
+<h2 mat-dialog-title class="dialog-header">
+  <mat-icon class="title-icon">{{ is_update ? 'edit_note' : 'directions_car' }}</mat-icon>
+  <span>{{ is_update ? 'Update Vehicle' : 'Add New Vehicle' }}</span>
+</h2>
+<mat-dialog-content>
+  <form [formGroup]="vehicleForm" class="vehicle-form">
+
+    <div class="form-row">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>License Plate</mat-label>
+        <input matInput formControlName="plate" placeholder="e.g. ABC-123">
+        <mat-error *ngIf="vehicleForm.get('plate')?.invalid">Plate is required</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row split">
+      <mat-form-field appearance="fill">
+        <mat-label>Make</mat-label>
+        <mat-select formControlName="make">
+          <mat-option *ngFor="let make of vehicl_types" [value]="make">{{ make }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Model</mat-label>
+        <input matInput formControlName="model" placeholder="e.g. F-150">
+      </mat-form-field>
+    </div>
+
+    <div class="form-row split">
+      <mat-form-field appearance="fill">
+        <mat-label>Type</mat-label>
+        <mat-select formControlName="type">
+          <mat-option value="car">Car</mat-option>
+          <mat-option value="truck">Truck</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="on_road">On Road</mat-option>
+          <mat-option value="parked">Parked</mat-option>
+          <mat-option value="in_maintenance">In Maintenance</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row split">
+      <mat-form-field appearance="fill">
+        <mat-label>Initial Fuel Cost</mat-label>
+        <input matInput type="number" formControlName="fuelCost">
+        <span matPrefix>$&nbsp;</span>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Initial Maintenance Cost</mat-label>
+        <input matInput type="number" formControlName="maintenanceCost">
+        <span matPrefix>$&nbsp;</span>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row split">
+      <mat-form-field appearance="fill">
+        <mat-label>Year</mat-label>
+        <input matInput type="number" formControlName="year" placeholder="2024">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>VIN</mat-label>
+        <input matInput formControlName="vin" placeholder="Vehicle ID Number">
+      </mat-form-field>
+    </div>
+
+    <div class="form-row split">
+      <mat-form-field appearance="fill">
+        <mat-label>Color</mat-label>
+        <input matInput formControlName="color" placeholder="e.g. Silver">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Engine Capacity</mat-label>
+        <input matInput formControlName="engineCapacity" placeholder="e.g. 2.0L">
+      </mat-form-field>
+    </div>
+
+    <div class="form-row split">
+      <mat-form-field appearance="fill">
+        <mat-label>Fuel Type</mat-label>
+        <mat-select formControlName="fuelType">
+          <mat-option value="petrol">Petrol</mat-option>
+          <mat-option value="diesel">Diesel</mat-option>
+          <mat-option value="electric">Electric</mat-option>
+          <mat-option value="hybrid">Hybrid</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Transmission</mat-label>
+        <mat-select formControlName="transmission">
+          <mat-option value="manual">Manual</mat-option>
+          <mat-option value="automatic">Automatic</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row split">
+      <mat-form-field appearance="fill">
+        <mat-label>Odometer (km)</mat-label>
+        <input matInput type="number" formControlName="odometer">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Insurance Expiry</mat-label>
+        <input matInput type="date" formControlName="insuranceExpiry">
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Notes</mat-label>
+        <textarea matInput formControlName="notes" rows="3" placeholder="Additional details..."></textarea>
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button class="save-btn" [disabled]="vehicleForm.invalid" (click)="onSubmit()">Save Vehicle</button>
+</mat-dialog-actions>

@@ -1,0 +1,159 @@
+<mat-toolbar class="app-toolbar">
+  <button mat-icon-button (click)="toggleSidenav()" aria-label="Toggle sidenav">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="toolbar-brand" *ngIf="!isExpanded">FleetTracker</span>
+  
+  <div class="toolbar-search-container">
+    <mat-icon>search</mat-icon>
+    <input type="text" 
+           placeholder="Search vehicles (e.g. Toyota, Truck...)" 
+           aria-label="Search"
+           [formControl]="searchControl"
+           [matAutocomplete]="auto">
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="openVehicleDetails($event.option.value)">
+      <mat-option *ngFor="let vehicle of filteredVehicles$ | async" [value]="vehicle">
+        <div class="search-option">
+          <mat-icon>{{ vehicle.type === 'truck' ? 'local_shipping' : 'directions_car' }}</mat-icon>
+          <span class="option-name">{{ vehicle.make }} {{ vehicle.model }}</span>
+          <span class="option-plate">{{ vehicle.plate }}</span>
+        </div>
+      </mat-option>
+    </mat-autocomplete>
+  </div>
+
+  <span class="toolbar-spacer"></span>
+  
+  <div class="toolbar-actions">
+    <button mat-icon-button aria-label="Help">
+      <mat-icon>help_outline</mat-icon>
+    </button>
+    <button mat-icon-button aria-label="Settings">
+      <mat-icon>settings</mat-icon>
+    </button>
+    <button mat-icon-button aria-label="Notifications">
+      <mat-icon>notifications_none</mat-icon>
+    </button>
+    <div class="user-profile">
+      <img src="https://ui-avatars.com/api/?name=Fleet+User&background=3b82f6&color=fff" alt="User profile">
+    </div>
+  </div>
+</mat-toolbar>
+
+<mat-sidenav-container class="app-container">
+  
+  <!-- Sidebar Navigation -->
+  <mat-sidenav #sidenav mode="side" opened 
+               class="app-sidenav"
+               [class.is-expanded]="isExpanded"
+               (mouseenter)="onMouseEnter()"
+               (mouseleave)="onMouseLeave()">
+    
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+        <mat-icon matListIcon>dashboard</mat-icon>
+        <div matLine *ngIf="isExpanded">Dashboard</div>
+      </a>
+      <a mat-list-item routerLink="/fleet" routerLinkActive="active-link">
+        <mat-icon matListIcon>directions_car</mat-icon>
+        <div matLine *ngIf="isExpanded">Vehicle Directory</div>
+      </a>
+
+      <!-- Grouped Sections -->
+      <mat-accordion multi="false" class="sidenav-accordion">
+        
+        <mat-expansion-panel class="mat-elevation-z0" [disabled]="!isExpanded">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>settings_input_component</mat-icon>
+              <span *ngIf="isExpanded">Operations</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-nav-list class="sub-list" *ngIf="isExpanded">
+            <a mat-list-item routerLink="/drivers" routerLinkActive="active-link">
+              <mat-icon matListIcon>person</mat-icon>
+              <div matLine>Drivers</div>
+            </a>
+            <a mat-list-item routerLink="/routes" routerLinkActive="active-link">
+              <mat-icon matListIcon>map</mat-icon>
+              <div matLine>Routes</div>
+            </a>
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel class="mat-elevation-z0" [disabled]="!isExpanded">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>build</mat-icon>
+              <span *ngIf="isExpanded">Maintenance</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-nav-list class="sub-list" *ngIf="isExpanded">
+            <a mat-list-item routerLink="/service-logs" routerLinkActive="active-link">
+              <mat-icon matListIcon>history</mat-icon>
+              <div matLine>Service Logs</div>
+            </a>
+            <a mat-list-item routerLink="/inventory" routerLinkActive="active-link">
+              <mat-icon matListIcon>inventory_2</mat-icon>
+              <div matLine>Inventory</div>
+            </a>
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel class="mat-elevation-z0" [disabled]="!isExpanded">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>verified_user</mat-icon>
+              <span *ngIf="isExpanded">Compliance</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-nav-list class="sub-list" *ngIf="isExpanded">
+            <a mat-list-item routerLink="/safety" routerLinkActive="active-link">
+              <mat-icon matListIcon>health_and_safety</mat-icon>
+              <div matLine>Safety</div>
+            </a>
+            <a mat-list-item routerLink="/compliance" routerLinkActive="active-link">
+              <mat-icon matListIcon>gavel</mat-icon>
+              <div matLine>Compliance</div>
+            </a>
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel class="mat-elevation-z0" [disabled]="!isExpanded">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>analytics</mat-icon>
+              <span *ngIf="isExpanded">Analytics</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-nav-list class="sub-list" *ngIf="isExpanded">
+            <a mat-list-item routerLink="/fuel-efficiency" routerLinkActive="active-link">
+              <mat-icon matListIcon>ev_station</mat-icon>
+              <div matLine>Fuel</div>
+            </a>
+            <a mat-list-item routerLink="/performance" routerLinkActive="active-link">
+              <mat-icon matListIcon>trending_up</mat-icon>
+              <div matLine>Performance</div>
+            </a>
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+      </mat-accordion>
+
+      <div class="nav-divider"></div>
+
+      <a mat-list-item routerLink="/about" routerLinkActive="active-link">
+        <mat-icon matListIcon>info</mat-icon>
+        <div matLine *ngIf="isExpanded">About</div>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Main Content Area -->
+  <mat-sidenav-content class="app-content">
+    <div class="page-container">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

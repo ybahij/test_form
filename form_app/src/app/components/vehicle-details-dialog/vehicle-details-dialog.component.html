@@ -1,0 +1,97 @@
+<div class="details-container">
+  <div class="header">
+    <div class="title-section">
+      <mat-icon class="brand-icon">{{ data.type === 'truck' ? 'local_shipping' : 'directions_car' }}</mat-icon>
+      <div>
+        <h2>{{ data.make }} {{ data.model }}</h2>
+        <span class="plate">{{ data.plate }}</span>
+      </div>
+    </div>
+    <button mat-icon-button (click)="onClose()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="content-grid">
+    <div class="main-stats">
+      <div class="stat-card">
+        <span class="label">Status</span>
+        <span class="value" [class]="data.status">{{ data.status.replace('_', ' ') | titlecase }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Year</span>
+        <span class="value">{{ data.year || 'N/A' }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Odometer</span>
+        <span class="value">{{ data.odometer || 0 | number }} km</span>
+      </div>
+      <div class="stat-card health">
+        <span class="label">Health Score</span>
+        <span class="value">{{ getHealthScore() }}%</span>
+        <div class="health-bar-container">
+          <div class="health-bar" [style.width.%]="getHealthScore()" [class.warning]="getHealthScore() < 50"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-section">
+      <h3>Specifications</h3>
+      <div class="spec-list">
+        <div class="spec-item">
+          <mat-icon>opacity</mat-icon>
+          <div>
+            <span class="spec-label">Fuel Type</span>
+            <span class="spec-value">{{ data.fuelType | titlecase }}</span>
+          </div>
+        </div>
+        <div class="spec-item">
+          <mat-icon>settings</mat-icon>
+          <div>
+            <span class="spec-label">Transmission</span>
+            <span class="spec-value">{{ data.transmission | titlecase }}</span>
+          </div>
+        </div>
+        <div class="spec-item">
+          <mat-icon>palette</mat-icon>
+          <div>
+            <span class="spec-label">Color</span>
+            <span class="spec-value">{{ data.color | titlecase }}</span>
+          </div>
+        </div>
+        <div class="spec-item">
+          <mat-icon>fingerprint</mat-icon>
+          <div>
+            <span class="spec-label">VIN</span>
+            <span class="spec-value">{{ data.vin || 'N/A' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cost-section">
+      <h3>Operational Costs</h3>
+      <div class="cost-cards">
+        <div class="cost-card fuel">
+          <mat-icon>ev_station</mat-icon>
+          <div class="cost-info">
+            <span class="cost-label">Fuel Expenses</span>
+            <span class="cost-value">${{ data.fuelCost | number:'1.2-2' }}</span>
+          </div>
+        </div>
+        <div class="cost-card maintenance">
+          <mat-icon>build</mat-icon>
+          <div class="cost-info">
+            <span class="cost-label">Maintenance</span>
+            <span class="cost-value">${{ data.maintenanceCost | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button mat-stroked-button color="primary" (click)="onClose()">Close</button>
+    <button mat-flat-button color="primary">Export Report</button>
+  </div>
+</div>

@@ -1,0 +1,135 @@
+<div class="dialog-shell">
+
+  <!-- Header -->
+  <div class="dialog-header">
+    <div class="header-icon">
+      <mat-icon>inventory_2</mat-icon>
+    </div>
+    <div class="header-text">
+      <h2>Add New Item</h2>
+      <p>Fill in the details below to add your item</p>
+    </div>
+    <button mat-icon-button class="close-btn" (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Divider -->
+  <div class="dialog-divider"></div>
+
+  <!-- Content -->
+  <mat-dialog-content class="dialog-body">
+    <mat-tab-group class="custom-tabs">
+      <mat-tab>
+              <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">label_outline</mat-icon>
+        Basic Info
+      </ng-template>
+        <form [formGroup]="myform" (ngSubmit)="onSubmit()" class="form-grid">
+
+      <!-- Left Column -->
+      <div class="form-column">
+        <div class="field-group">
+          <label class="field-label">Item Name <span class="required">*</span></label>
+          <mat-form-field appearance="outline" class="pro-field my-input">
+            <input matInput formControlName="name" placeholder="e.g. Wireless Headphones" />
+            <mat-icon matSuffix>label_outline</mat-icon>
+            <mat-error *ngIf="myform.get('name')?.hasError('required')">Name is required</mat-error>
+            <mat-error *ngIf="myform.get('name')?.hasError('minlength')">At least 3 characters</mat-error>
+            <mat-error *ngIf="myform.get('name')?.hasError('pattern')">Letters and spaces only</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Description <span class="required">*</span></label>
+          <mat-form-field appearance="outline" class="pro-field">
+            <input matInput formControlName="description" placeholder="Brief item description..." />
+            <mat-icon matSuffix>notes</mat-icon>
+            <mat-error *ngIf="myform.get('description')?.hasError('required')">Description is required</mat-error>
+            <mat-error *ngIf="myform.get('description')?.hasError('minlength')">At least 5 characters</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="form-column">
+        <div class="field-group">
+          <label class="field-label">Category <span class="required">*</span></label>
+          <mat-form-field appearance="outline" class="pro-field">
+            <input matInput placeholder="e.g. Electronics" />
+            <mat-icon matSuffix>category</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Price</label>
+          <mat-form-field appearance="outline" class="pro-field" >
+            <span matPrefix class="prefix-symbol">$&nbsp;</span>
+            <input matInput type="number" placeholder="0.00" />
+          </mat-form-field>
+        </div>
+      </div>
+
+    </form>
+      </mat-tab>
+       <mat-tab>
+              <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">label_outline</mat-icon>
+        Basic Info 2 
+      </ng-template>
+        <form [formGroup]="myform" (ngSubmit)="onSubmit()" class="form-grid">
+
+      <!-- Left Column -->
+      <div class="form-column">
+        <div class="field-group">
+          <label class="field-label">Item Name <span class="required">*</span></label>
+          <mat-form-field appearance="outline" class="pro-field my-input">
+            <input matInput formControlName="name" placeholder="e.g. Wireless Headphones" />
+            <mat-icon matSuffix>label_outline</mat-icon>
+            <mat-error *ngIf="myform.get('name')?.hasError('required')">Name is required</mat-error>
+            <mat-error *ngIf="myform.get('name')?.hasError('minlength')">At least 3 characters</mat-error>
+            <mat-error *ngIf="myform.get('name')?.hasError('pattern')">Letters and spaces only</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Description <span class="required">*</span></label>
+          <mat-form-field appearance="outline" class="pro-field">
+            <input matInput formControlName="description" placeholder="Brief item description..." />
+            <mat-icon matSuffix>notes</mat-icon>
+            <mat-error *ngIf="myform.get('description')?.hasError('required')">Description is required</mat-error>
+            <mat-error *ngIf="myform.get('description')?.hasError('minlength')">At least 5 characters</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="form-column">
+
+        <div class="field-group">
+          <label class="field-label">Price</label>
+          <mat-form-field appearance="outline" class="pro-field" >
+            <span matPrefix class="prefix-symbol">$&nbsp;</span>
+            <input matInput type="number" placeholder="0.00" />
+          </mat-form-field>
+        </div>
+      </div>
+
+    </form>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-dialog-content>
+
+  <!-- Footer -->
+  <div class="dialog-footer">
+    <span class="required-note"><span class="required">*</span> Required fields</span>
+    <div class="footer-actions">
+      <button mat-button class="btn-cancel" (click)="dialogRef.close()">Cancel</button>
+      <button mat-flat-button class="btn-submit" (click)="onSubmit()">
+        <mat-icon>add_circle_outline</mat-icon>
+        Add Item
+      </button>
+    </div>
+  </div>
+
+</div>

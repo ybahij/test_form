@@ -1,0 +1,48 @@
+<div class="dashboard-container">
+  <div class="header-section">
+    <h1>Fleet Analytics Dashboard</h1>
+    <p class="subtitle">Interactive insights into your vehicle fleet operations</p>
+  </div>
+
+  <div class="summary-row" *ngIf="summary">
+    <mat-card class="stat-mini-card glass-card">
+      <div class="icon-circle primary"><mat-icon>leaderboard</mat-icon></div>
+      <div class="stat-content">
+        <span class="stat-label">Total Fleet</span>
+        <span class="stat-value">{{ summary.totalVehicles }}</span>
+      </div>
+    </mat-card>
+    
+    <mat-card class="stat-mini-card glass-card">
+      <div class="icon-circle accent"><mat-icon>local_gas_station</mat-icon></div>
+      <div class="stat-content">
+        <span class="stat-label">Fuel Cost</span>
+        <span class="stat-value">{{ summary.costs.fuel | currency }}</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-mini-card glass-card">
+      <div class="icon-circle warn"><mat-icon>build</mat-icon></div>
+      <div class="stat-content">
+        <span class="stat-label">Maintenance</span>
+        <span class="stat-value">{{ summary.costs.maintenance | currency }}</span>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="charts-section">
+    <div class="charts-row top">
+      <mat-card class="chart-container glass-card bubble-bg">
+        <div id="chart"></div>
+      </mat-card>
+    </div>
+
+  </div>
+
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loader-content">
+      <mat-icon class="spin">sync</mat-icon>
+      <p>Synchronizing Fleet Data...</p>
+    </div>
+  </div>
+</div>
