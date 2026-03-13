@@ -18,6 +18,9 @@ let vehicles = [
   { id: 8, type: 'truck', plate: 'VWX-234', status: 'on_road', make: 'Ford', model: 'F-250', fuelCost: 2100, maintenanceCost: 600, fuelType: 'diesel', year: 2022, odometer: 42000 }
 ];
 
+// Mock trip data
+let trips = [];
+
 app.get('/api/vehicles', (req, res) => {
   res.json(vehicles);
 });
@@ -56,6 +59,19 @@ app.delete('/api/vehicles/:id', (req, res) => {
   } else {
     res.status(404).json({ message: 'Vehicle not found' });
   }
+});
+
+// Trip endpoints
+app.get('/api/trips', (req, res) => {
+  res.json(trips);
+});
+
+app.post('/api/trips', (req, res) => {
+  const newTrip = req.body;
+  const maxId = trips.length > 0 ? Math.max(...trips.map(t => t.id)) : 0;
+  newTrip.id = maxId + 1;
+  trips.push(newTrip);
+  res.status(201).json(newTrip);
 });
 
 // Calculate summary stats
