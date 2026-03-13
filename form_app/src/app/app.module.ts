@@ -26,6 +26,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatMenuModule } from '@angular/material/menu';
 import { VehicleDetailsDialogComponent } from './components/vehicle-details-dialog/vehicle-details-dialog.component';
 import { AddVehicleDialogComponent } from './components/add-vehicle-dialog/add-vehicle-dialog.component';
 import { DriversComponent } from './components/drivers/drivers.component';
@@ -77,7 +78,8 @@ import { PerformanceComponent } from './components/performance/performance.compo
     MatPaginatorModule,
     HighchartsChartModule,
     MatExpansionModule,
-    MatAutocompleteModule
+    MatAutocompleteModule,
+    MatMenuModule
   ],
   providers: [],
   bootstrap: [AppComponent]

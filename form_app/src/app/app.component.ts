@@ -63,6 +63,7 @@ export class AppComponent implements OnInit {
     this.dialog.open(VehicleDetailsDialogComponent, {
       width: '600px',
       data: vehicle,
+      maxHeight: '90vh',
       panelClass: 'pro-dialog-panel'
     });
     this.searchControl.setValue('');

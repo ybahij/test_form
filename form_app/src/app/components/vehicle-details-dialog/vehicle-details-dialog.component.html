@@ -92,6 +92,23 @@
 
   <div class="actions">
     <button mat-stroked-button color="primary" (click)="onClose()">Close</button>
-    <button mat-flat-button color="primary">Export Report</button>
+    <button mat-flat-button color="primary" [matMenuTriggerFor]="exportMenu">
+      <mat-icon>file_download</mat-icon>
+      Export Report
+    </button>
+    <mat-menu #exportMenu="matMenu">
+      <button mat-menu-item (click)="exportToCSV()">
+        <mat-icon>list_alt</mat-icon>
+        <span>CSV (.csv)</span>
+      </button>
+      <button mat-menu-item (click)="exportToExcel()">
+        <mat-icon>grid_on</mat-icon>
+        <span>Excel (.xlsx)</span>
+      </button>
+      <button mat-menu-item (click)="exportToPDF()">
+        <mat-icon>picture_as_pdf</mat-icon>
+        <span>PDF (.pdf)</span>
+      </button>
+    </mat-menu>
   </div>
 </div>
