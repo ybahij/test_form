@@ -1,0 +1,72 @@
+<div class="preferences-container">
+  <div class="preferences-header">
+    <mat-icon class="header-icon">tune</mat-icon>
+    <div class="title-group">
+      <h2 mat-dialog-title>System Preferences</h2>
+      <p class="subtitle">Customize your application experience</p>
+    </div>
+    <button mat-icon-button mat-dialog-close class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content>
+    <div class="pref-grid">
+      <section class="pref-section">
+        <h3>Localization</h3>
+        <mat-form-field appearance="outline">
+          <mat-label>Language</mat-label>
+          <mat-select [(ngModel)]="selectedLanguage">
+            <mat-option *ngFor="let lang of languages" [value]="lang.value">
+              {{ lang.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Timezone</mat-label>
+          <mat-select [(ngModel)]="selectedTimezone">
+            <mat-option *ngFor="let tz of timezones" [value]="tz.value">
+              {{ tz.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </section>
+
+      <section class="pref-section">
+        <h3>Display & Units</h3>
+        <div class="toggle-item">
+          <div class="label-group">
+            <span class="main-label">Metric Units</span>
+            <span class="sub-label">Use km and kg instead of miles and lbs</span>
+          </div>
+          <mat-slide-toggle [(ngModel)]="useMetric"></mat-slide-toggle>
+        </div>
+
+        <div class="toggle-item">
+          <div class="label-group">
+            <span class="main-label">Compact View</span>
+            <span class="sub-label">Show more data in tables and grids</span>
+          </div>
+          <mat-slide-toggle [(ngModel)]="compactView"></mat-slide-toggle>
+        </div>
+      </section>
+
+      <section class="pref-section">
+        <h3>Notifications</h3>
+        <div class="toggle-item">
+          <div class="label-group">
+            <span class="main-label">Email Alerts</span>
+            <span class="sub-label">Receive important updates via email</span>
+          </div>
+          <mat-slide-toggle [(ngModel)]="emailNotifications"></mat-slide-toggle>
+        </div>
+      </section>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-flat-button color="primary" (click)="savePreferences()" mat-dialog-close>Save Changes</button>
+  </mat-dialog-actions>
+</div>

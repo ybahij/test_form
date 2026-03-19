@@ -1,0 +1,97 @@
+﻿npx : - Generating 
+browser application 
+bundles (phase: 
+setup)...
+At line:1 char:1
++ npx ng build > 
+build_output2.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: (- Generati   
+ ng br...hase: set    
+up)...:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+Ô£ö Browser 
+application bundle 
+generation complete.
+Ô£ö Browser 
+application bundle 
+generation complete.
+
+Initial Chunk Files           | Names         |  Raw Size | Estimated Transfer Size
+main.2c9d9a767917533f.js      | main          |   1.02 MB |               248.85 kB
+styles.5fe5fc89fbde8997.css   | styles        | 154.34 kB |                 9.12 kB
+polyfills.c0e225eef572693f.js | polyfills     |  33.13 kB |                10.67 kB
+runtime.d9cd8ceaa464fcf2.js   | runtime       |   1.06 kB |               605 bytes
+
+| Initial Total |   1.21 MB |               269.22 kB
+
+Build at: 2026-03-19T07:38:34.003Z - Hash: 7bfb46a5c23d77ae - Time: 45802ms
+
+Warning: C:/Users/pc/D
+esktop/test_form/form_
+app/src/app/app.compon
+ent.css exceeded 
+maximum budget. 
+Budget 2.00 kB was 
+not met by 3.89 kB 
+with a total of 5.89 
+kB.
+
+Warning: C:/Users/pc/D
+esktop/test_form/form_
+app/src/app/component/
+form/form.component.cs
+s exceeded maximum 
+budget. Budget 2.00 
+kB was not met by 
+1.07 kB with a total 
+of 3.07 kB.
+
+Warning: C:/Users/pc/D
+esktop/test_form/form_
+app/src/app/components
+/cart/cart.component.c
+ss exceeded maximum 
+budget. Budget 2.00 
+kB was not met by 191 
+bytes with a total of 
+2.19 kB.
+
+Warning: C:/Users/pc/D
+esktop/test_form/form_
+app/src/app/services/t
+rip.service.ts is 
+part of the 
+TypeScript 
+compilation but it's 
+unused.
+Add only entry points 
+to the 'files' or 
+'include' properties 
+in your tsconfig.
+
+Warning: bundle 
+initial exceeded 
+maximum budget. 
+Budget 500.00 kB was 
+not met by 733.94 kB 
+with a total of 1.21 
+MB.
+
+
+
+Error: bundle initial 
+exceeded maximum 
+budget. Budget 1.00 
+MB was not met by 
+209.94 kB with a 
+total of 1.21 MB.
+
+

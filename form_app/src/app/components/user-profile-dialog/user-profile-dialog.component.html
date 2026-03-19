@@ -1,0 +1,61 @@
+<div class="profile-header">
+  <button mat-icon-button class="close-btn" (click)="onClose()">
+    <mat-icon>close</mat-icon>
+  </button>
+  <div class="avatar-container">
+    <img [src]="user.avatar" alt="User Avatar" class="profile-avatar">
+    <button mat-mini-fab color="primary" class="edit-avatar-btn">
+      <mat-icon>camera_alt</mat-icon>
+    </button>
+  </div>
+  <h2 class="user-name">{{ user.name }}</h2>
+  <span class="user-role">{{ user.role }}</span>
+</div>
+
+<mat-dialog-content class="profile-content">
+  <div class="info-grid">
+    <div class="info-item">
+      <mat-icon>email</mat-icon>
+      <div class="info-label">Email Address</div>
+      <div class="info-value">{{ user.email }}</div>
+    </div>
+    <div class="info-item">
+      <mat-icon>location_on</mat-icon>
+      <div class="info-label">Location</div>
+      <div class="info-value">{{ user.location }}</div>
+    </div>
+    <div class="info-item">
+      <mat-icon>calendar_today</mat-icon>
+      <div class="info-label">Member Since</div>
+      <div class="info-value">{{ user.joinedDate }}</div>
+    </div>
+    <div class="info-item">
+      <mat-icon>verified_user</mat-icon>
+      <div class="info-label">Account Status</div>
+      <div class="info-value status-badge">Verified</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="settings-preview">
+    <h3>Quick Settings</h3>
+    <mat-list>
+      <mat-list-item>
+        <mat-icon matListIcon>notifications_active</mat-icon>
+        <div matLine>Push Notifications</div>
+        <mat-slide-toggle checked></mat-slide-toggle>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon matListIcon>dark_mode</mat-icon>
+        <div matLine>Dark Interface</div>
+        <mat-slide-toggle [checked]="isDarkMode" (change)="onThemeToggle($event)"></mat-slide-toggle>
+      </mat-list-item>
+    </mat-list>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onClose()">Close</button>
+  <button mat-flat-button color="primary">Save Changes</button>
+</mat-dialog-actions>

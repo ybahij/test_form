@@ -16,7 +16,6 @@ import { AboutComponent } from './component/about/about.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTabsModule } from '@angular/material/tabs';
-import { VehicleListComponent } from './components/vehicle-list/vehicle-list.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { HttpClientModule } from '@angular/common/http';
 import { MatTableModule } from '@angular/material/table';
@@ -27,34 +26,30 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatMenuModule } from '@angular/material/menu';
-import { VehicleDetailsDialogComponent } from './components/vehicle-details-dialog/vehicle-details-dialog.component';
-import { AddVehicleDialogComponent } from './components/add-vehicle-dialog/add-vehicle-dialog.component';
-import { DriversComponent } from './components/drivers/drivers.component';
-import { RoutesComponent } from './components/routes/routes.component';
-import { ServiceLogsComponent } from './components/service-logs/service-logs.component';
-import { InventoryComponent } from './components/inventory/inventory.component';
-import { SafetyComponent } from './components/safety/safety.component';
-import { ComplianceComponent } from './components/compliance/compliance.component';
-import { FuelEfficiencyComponent } from './components/fuel-efficiency/fuel-efficiency.component';
-import { PerformanceComponent } from './components/performance/performance.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { UserProfileDialogComponent } from './components/user-profile-dialog/user-profile-dialog.component';
+import { HelpDialogComponent } from './components/help-dialog/help-dialog.component';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { AccountSecurityDialogComponent } from './components/account-security-dialog/account-security-dialog.component';
+import { PreferencesDialogComponent } from './components/preferences-dialog/preferences-dialog.component';
+import { MatBadgeModule } from '@angular/material/badge';
+import { ProductListComponent } from './components/product-list/product-list.component';
+import { ProductDetailsDialogComponent } from './components/product-details-dialog/product-details-dialog.component';
+import { CartComponent } from './components/cart/cart.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     FormComponent,
     AboutComponent,
-    VehicleListComponent,
     DashboardComponent,
-    AddVehicleDialogComponent,
-    DriversComponent,
-    RoutesComponent,
-    ServiceLogsComponent,
-    InventoryComponent,
-    SafetyComponent,
-    ComplianceComponent,
-    FuelEfficiencyComponent,
-    PerformanceComponent,
-    VehicleDetailsDialogComponent
+    UserProfileDialogComponent,
+    HelpDialogComponent,
+    AccountSecurityDialogComponent,
+    PreferencesDialogComponent,
+    ProductListComponent,
+    ProductDetailsDialogComponent,
+    CartComponent
   ],
   imports: [
     BrowserModule,
@@ -79,7 +74,10 @@ import { PerformanceComponent } from './components/performance/performance.compo
     HighchartsChartModule,
     MatExpansionModule,
     MatAutocompleteModule,
-    MatMenuModule
+    MatMenuModule,
+    MatTooltipModule,
+    MatSlideToggleModule,
+    MatBadgeModule
   ],
   providers: [],
   bootstrap: [AppComponent]

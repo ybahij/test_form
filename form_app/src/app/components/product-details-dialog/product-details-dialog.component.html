@@ -1,0 +1,51 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>{{ data.name }}</h2>
+    <button mat-icon-button (click)="close()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-dialog-content class="dialog-content">
+    <div class="product-layout">
+      <div class="image-gallery">
+        <img [src]="data.imageUrl" alt="Product Image" class="main-image">
+      </div>
+      
+      <div class="product-info">
+        <div class="category-rating">
+          <span class="category">{{ data.category }}</span>
+          <span class="rating">
+            <mat-icon>star</mat-icon> {{ data.rating }}
+          </span>
+        </div>
+        
+        <div class="price">{{ data.price | currency }}</div>
+        
+        <p class="description">{{ data.description }}</p>
+        
+        <div class="stock-status" [class.in-stock]="data.stock > 0" [class.out-of-stock]="data.stock === 0">
+          <mat-icon>{{ data.stock > 0 ? 'check_circle' : 'cancel' }}</mat-icon>
+          {{ data.stock > 0 ? 'In Stock (' + data.stock + ' available)' : 'Out of Stock' }}
+        </div>
+
+        <div class="quantity-selector" *ngIf="data.stock > 0">
+          <label>Quantity:</label>
+          <div class="qty-controls">
+            <button mat-icon-button (click)="decrement()"><mat-icon>remove</mat-icon></button>
+            <span class="qty-value">{{ quantity }}</span>
+            <button mat-icon-button (click)="increment()"><mat-icon>add</mat-icon></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-stroked-button color="primary" (click)="close()">Cancel</button>
+    <button mat-flat-button class="order-btn" (click)="addToCart()" [disabled]="data.stock === 0">
+      <mat-icon>local_cafe</mat-icon>
+      Order Now - {{ (data.price * quantity) | currency }}
+    </button>
+  </mat-dialog-actions>
+</div>

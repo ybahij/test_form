@@ -1,114 +1,66 @@
-import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
-import { VehicleService, VehicleSummary, Vehicle } from '../../services/vehicle.service';
-import { Subscription } from 'rxjs';
+import { Component, OnInit } from '@angular/core';
 import * as Highcharts from 'highcharts';
+import { ProductService, ProductSummary } from '../../services/product.service';
 
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent implements OnInit, OnDestroy, AfterViewInit {
-  summary: VehicleSummary | null = null;
-  vehicles: Vehicle[] = [];
-  loading: boolean = true;
-  private subscription: Subscription = new Subscription();
-  private viewInitialized = false;
-
+export class DashboardComponent implements OnInit {
+  summary: ProductSummary | null = null;
   Highcharts: typeof Highcharts = Highcharts;
   
-  statusChartOptions: Highcharts.Options = {};
+  chartOptions: Highcharts.Options = {
+    title: { text: 'Weekly Revenue' },
+    xAxis: { categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },
+    yAxis: { title: { text: 'Revenue ($)' } },
+    series: [{
+      type: 'areaspline',
+      name: 'Revenue',
+      data: [1200, 1900, 1500, 2200, 2800, 3100, 3800],
+      color: '#3b82f6',
+      fillColor: {
+        linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+        stops: [
+          [0, 'rgba(59, 130, 246, 0.5)'],
+          [1, 'rgba(59, 130, 246, 0.0)']
+        ]
+      }
+    }],
+    credits: { enabled: false }
+  };
 
-  constructor(private vehicleService: VehicleService) { }
+  categoryChartOptions: Highcharts.Options = {
+    chart: { type: 'pie' },
+    title: { text: 'Products by Category' },
+    series: [{
+      type: 'pie',
+      name: 'Products',
+      data: []
+    }],
+    credits: { enabled: false }
+  };
+
+  constructor(private productService: ProductService) { }
 
   ngOnInit(): void {
-    this.subscription.add(
-      this.vehicleService.summary$.subscribe(data => {
-        this.summary = data;
-      })
-    );
-
-    this.subscription.add(
-      this.vehicleService.vehicles$.subscribe(data => {
-        this.vehicles = data;
-        if (this.vehicles && this.vehicles.length > 0) {
-          this.renderChart();
-        }
-      })
-    );
-    
-    // Trigger initial fetch
-    this.loading = true;
-    this.vehicleService.fetchSummary().subscribe();
-    this.vehicleService.fetchVehicles().subscribe({
-      next: () => this.loading = false,
-      error: () => this.loading = false
+    this.productService.summary$.subscribe(summary => {
+      this.summary = summary;
+      if (summary) {
+        const pieData = Object.keys(summary.categories).map(key => ({
+          name: key,
+          y: summary.categories[key]
+        }));
+        this.categoryChartOptions = {
+          ...this.categoryChartOptions,
+          series: [{ type: 'pie', name: 'Products', data: pieData }]
+        };
+      }
     });
   }
 
-  ngAfterViewInit(): void {
-    this.viewInitialized = true;
-    if (this.vehicles && this.vehicles.length > 0) {
-      this.renderChart();
-    }
-  }
-
-  renderChart(): void {
-    if (!this.viewInitialized || !document.getElementById('chart')) {
-      return;
-    }
-    const statusCount = this.vehicles.reduce((acc: Record<string, number>, car) => {
-      const status = car.status || 'Unknown';
-      acc[status] = (acc[status] || 0) + 1;
-      return acc;
-    }, {});
-
-    // Prepare series data for the pie chart with proper typing
-    const seriesData: Highcharts.PointOptionsObject[] = Object.entries(statusCount).map(([status, count]) => ({
-      name: status,
-      y: count as number,
-    }));
-
-    const statusSeries: any = {
-      type: 'pie',
-      name: 'Status',
-      colorByPoint: true,
-      data: seriesData,
-    };
-
-    Highcharts.chart('chart', {
-      chart: {
-        type: 'pie',
-        backgroundColor: 'transparent'
-      },
-      title: {
-        text: 'Car Status Distribution',
-        style: { color: 'var(--text-primary)' }
-      },
-      tooltip: {
-        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
-      },
-      accessibility: {
-        point: {
-          valueSuffix: '%'
-        }
-      },
-      plotOptions: {
-        pie: {
-          allowPointSelect: true,
-          cursor: 'pointer',
-          dataLabels: {
-            enabled: true,
-            format: '<b>{point.name}</b>: {point.percentage:.1f} %'
-          }
-        }
-      },
-      series: [statusSeries],
-    } as any);
-  }
-
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+  get totalRevenue(): number {
+    return 16500; // Mock total for week
   }
 }

@@ -1,0 +1,166 @@
+﻿npx : - Generating browser application 
+bundles (phase: setup)...
+At line:1 char:1
++ npx ng build --configuration development > 
+build_output.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( 
+   - Generating br...hase: setup)...:String)  
+   [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandEr 
+   ror
+ 
+Ô£ö Browser application bundle generation 
+complete.
+Ô£ö Browser application bundle generation 
+complete.
+- Copying assets...
+Ô£ö Copying assets complete.
+- Generating index html...
+Ô£ö Index html generation complete.
+
+Initial Chunk Files                             | Names         |  Raw Size
+vendor.js                                       | vendor        |   6.28 MB |
+main.js                                         | main          | 385.29 kB |
+styles.css                                      | styles        | 159.66 kB |
+polyfills.js                                    | polyfills     | 125.12 kB |
+runtime.js                                      | runtime       |  13.98 kB |
+
+| Initial Total |   6.94 MB
+
+Lazy Chunk Files                                | Names         |  Raw Size
+node_modules_html2canvas_dist_html2canvas_js.js | html2canvas   | 431.36 kB |
+node_modules_canvg_lib_index_es_js.js           | canvg         | 409.23 kB |
+node_modules_dompurify_dist_purify_es_mjs.js    | dompurify     |  63.74 kB |
+
+Build at: 2026-03-13T09:55:53.317Z - Hash: 8eaffe9ead23a71c - Time: 24692ms
+
+Warning: C:/Users/pc/Desktop/test_form/form_ap
+p/src/environments/environment.prod.ts is 
+part of the TypeScript compilation but it's 
+unused.
+Add only entry points to the 'files' or 
+'include' properties in your tsconfig.
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.array.index-of.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.array.iterator.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.array.reduce.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.array.reverse.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.promise.js'. CommonJS 
+or AMD dependencies can cause optimization 
+bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.regexp.to-string.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.string.ends-with.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.string.includes.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.string.match.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.string.replace.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.string.split.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 
+'core-js/modules/es.string.starts-with.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/es.string.trim.js'. 
+CommonJS or AMD dependencies can cause 
+optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'core-js/modules/web.dom-collections.iterat
+or.js'. CommonJS or AMD dependencies can 
+cause optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+Warning: C:\Users\pc\Desktop\test_form\form_ap
+p\node_modules\canvg\lib\index.es.js depends 
+on 'raf'. CommonJS or AMD dependencies can 
+cause optimization bailouts.
+For more info see: https://angular.io/guide/bu
+ild#configuring-commonjs-dependencies
+
+

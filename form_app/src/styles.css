@@ -10,7 +10,9 @@ html, body {
   padding: 0;
   height: 100%;
   width: 100%;
-  background-color: var(--bg-5);
+  background: linear-gradient(135deg, #180a06 0%, #4e342e 100%) !important;
+  background-attachment: fixed !important;
+  color: #efebe9;
   font-family: 'Sora', sans-serif;
   overflow-x: hidden;
 }
@@ -37,40 +39,209 @@ html, body {
 }
 
 :root {
-  /* Original Palette */
-  --primary-dark: #09637e;
-  --primary-teal: #088395;
-  --primary-muted: #7ab2b2;
-  --primary-light: #ebf4f6;
+  /* Original Palette (Coffee Theme) */
+  --primary-dark: #3e2723;   /* Dark Brown */
+  --primary-teal: #8d6e63;   /* Light Coffee */
+  --primary-muted: #d7ccc8;  /* Latte */
+  --primary-light: #f5f5f5;  /* Cream / Off-white */
 
-  --bg-1: #09637e;
-  --bg-2: #088395;
-  --bg-3: #7ab2b2;
-  --bg-4: #ebf4f6;
-  --bg-5: #f9fafb; /* Front Sidenav light gray */
-  --bg-5-rgb: 249, 250, 251; 
-  --bg-3-rgb: 122, 178, 178;
+  --bg-1: #4e342e;
+  --bg-2: #8d6e63;
+  --bg-3: #d7ccc8;
+  --bg-4: #f5f5f5;
+  --bg-5: #fafafa;
+  --bg-5-rgb: 250, 250, 250; 
+  --bg-3-rgb: 215, 204, 200;
 
-  /* Front Theme Colors */
-  --front-bg-sidenav: #f9fafb;
-  --front-bg-main: #ffffff;
-  --front-border: #e5e7eb;
-  --front-text-primary: #111827;
-  --front-text-secondary: #4b5563;
-  --front-accent: #3b82f6; /* Professional blue for active states */
+  /* Global Variable Aliases */
+  --text-color: var(--front-text-primary);
+  --surface-color: var(--front-bg-main);
+  --border-color: var(--front-border);
+  --bg-color: var(--front-bg-sidenav);
+  --primary-color: var(--front-accent);
 
-  /* Complementary Colors (Opposl) */
+  /* Front Theme Colors (Defaulting to Dark Coffee Scheme) */
+  --front-bg-sidenav: transparent;
+  --front-bg-main: transparent;
+  --front-border: rgba(239, 235, 233, 0.1);
+  --front-text-primary: #efebe9;
+  --front-text-secondary: #bcaaa4;
+  --front-accent: #a1887f; /* Coffee Accent */
+
+  /* Complementary Colors */
   --complement-dark: #7e2409;   
   --complement-teal: #951a08; 
   --complement-muted: #b27a7a;  
   --complement-light: #f6f0eb;  
   --error : #e53935; 
 
-  --text-primary: #111827;   
-  --text-secondary: #4b5563; 
+  --text-primary: #efebe9;   
+  --text-secondary: #bcaaa4; 
   --text-on-dark: #ffffff;   
   --text-on-light: #111827;
   --rdu: 12px; /* Slightly more subtle radius */
+}
+
+/* ── Dark Theme Overrides (Dark Coffee) ── */
+.dark-theme {
+  --front-bg-sidenav: #201310; /* Very Dark Brown */
+  --front-bg-main: #2b1b17; /* Dark Coffee */
+  --front-border: #3e2723;
+  --front-text-primary: #efebe9;
+  --front-text-secondary: #bcaaa4;
+  --front-accent: #a1887f;
+
+  --bg-5: #201310;
+  --primary-light: #3e2723;
+  --primary-dark: #d7ccc8;
+  --primary-teal: #a1887f;
+  
+  --text-primary: #efebe9;
+  --text-secondary: #bcaaa4;
+  
+  background-color: var(--front-bg-sidenav);
+  color: var(--front-text-primary);
+}
+
+/* Global Component Overrides for Transparent Coffee Theme */
+.app-toolbar {
+  background-color: rgba(32, 19, 16, 0.7) !important;
+  border-bottom: 1px solid rgba(239, 235, 233, 0.1) !important;
+}
+
+.app-toolbar mat-icon,
+.app-toolbar button {
+  color: #efebe9 !important;
+}
+
+.toolbar-search-container {
+  background: rgba(62, 39, 35, 0.6) !important;
+  border-color: rgba(239, 235, 233, 0.1) !important;
+}
+
+.toolbar-search-container input {
+  color: #efebe9 !important;
+}
+
+.toolbar-search-container input::placeholder {
+  color: #bcaaa4 !important;
+}
+
+/* Material Component Overrides */
+mat-card {
+  background-color: rgba(43, 27, 23, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  color: #efebe9 !important;
+  border: 1px solid rgba(239, 235, 233, 0.1) !important;
+}
+
+.metric-label {
+  color: #bcaaa4 !important;
+}
+
+.mat-table {
+  background: rgba(43, 27, 23, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.mat-header-cell {
+  background-color: rgba(62, 39, 35, 0.6) !important;
+  color: #efebe9 !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid rgba(239, 235, 233, 0.1) !important;
+}
+
+.mat-cell {
+  color: #d7ccc8 !important;
+  border-bottom: 1px solid rgba(239, 235, 233, 0.1) !important;
+}
+
+mat-nav-list a.mat-list-item {
+  color: #bcaaa4 !important;
+  border: 2px solid transparent !important;
+  transition: all 0.2s ease;
+}
+
+mat-nav-list a.mat-list-item:hover,
+::ng-deep .mat-expansion-panel-header:hover {
+  background-color: rgba(161, 136, 127, 0.08) !important;
+  color: #a1887f !important;
+  border: 2px solid #a1887f !important;
+}
+
+mat-nav-list a.mat-list-item:hover mat-icon,
+::ng-deep .mat-expansion-panel-header:hover mat-icon,
+::ng-deep .mat-expansion-panel-header:hover .mat-panel-title {
+  color: #a1887f !important;
+}
+
+mat-nav-list a.mat-list-item.active-link {
+  background-color: rgba(161, 136, 127, 0.1) !important;
+  color: #a1887f !important;
+  border-left: 4px solid #a1887f !important;
+}
+
+.pro-dialog-panel .mat-dialog-container {
+  background: linear-gradient(to bottom right, rgba(14, 7, 5, 0.98) 50%, rgba(8, 4, 3, 0.98)) !important;
+  color: #efebe9 !important;
+  border: 1px solid rgba(239, 235, 233, 0.08) !important;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.5) !important;
+}
+
+/* Fix for Autocomplete and Select Overlays */
+.mat-autocomplete-panel,
+.mat-select-panel,
+.cdk-overlay-container .mat-autocomplete-panel,
+.cdk-overlay-container .mat-select-panel {
+  background-color: rgba(43, 27, 23, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(239, 235, 233, 0.1) !important;
+}
+
+.mat-option,
+.cdk-overlay-container .mat-option {
+  color: #efebe9 !important;
+}
+
+.mat-option:hover:not(.mat-option-disabled),
+.mat-option.mat-selected:not(.mat-option-disabled),
+.cdk-overlay-container .mat-option:hover:not(.mat-option-disabled) {
+  background: rgba(161, 136, 127, 0.1) !important;
+  color: #a1887f !important;
+}
+
+.mat-select-value {
+  color: #efebe9 !important;
+}
+
+.mat-form-field-label {
+  color: #bcaaa4 !important;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  color: rgba(239, 235, 233, 0.2) !important;
+}
+
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: #a1887f !important;
+}
+
+.mat-select-arrow {
+  color: #bcaaa4 !important;
+}
+
+mat-card-actions {
+  background: rgba(32, 19, 16, 0.4) !important;
+  border-top: 1px solid rgba(239, 235, 233, 0.1) !important;
+}
+
+.mat-slide-toggle-bar {
+  background-color: #5d4037 !important;
+}
+
+.mat-button-disabled {
+  color: rgba(239, 235, 233, 0.3) !important;
 }
 
 /* ── Dialog Panel ── */
@@ -80,14 +251,249 @@ html, body {
 
  .pro-dialog-panel .mat-dialog-container {
   border-radius: var(--rdu) !important;
-  background: linear-gradient(to bottom right, #EBF4F699 50%, #05868666) !important;
+  background: linear-gradient(to bottom right, #f5f5f5ee 50%, #d7ccc866) !important;
   backdrop-filter: blur(15px) !important;
   -webkit-backdrop-filter: blur(15px) !important;
-  padding: 20px !important;
-  overflow: auto;
+  padding: 0 !important;
+  overflow: hidden !important;
   font-family: 'Sora', sans-serif;
   box-shadow:
-    0 0 0 1px rgba(26,26,46,0.06),
-    0 24px 64px rgba(26,26,46,0.14),
-    0 8px 24px rgba(26,26,46,0.08) !important;
+    0 0 0 1px rgba(62,39,35,0.06),
+    0 24px 64px rgba(62,39,35,0.14),
+    0 8px 24px rgba(62,39,35,0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 90vh !important;
+}
+
+.pro-dialog-panel .mat-dialog-container > * {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pro-dialog-panel .mat-dialog-title {
+  padding: 20px 20px 0 20px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+.pro-dialog-panel .mat-dialog-content {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 16px 20px !important;
+  margin: 0 !important;
+  max-height: unset !important;
+}
+
+.pro-dialog-panel .mat-dialog-actions {
+  padding: 12px 20px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+@media (max-width: 600px) {
+  .pro-dialog-panel .mat-dialog-container {
+    max-height: 95vh !important;
+  }
+  .pro-dialog-panel {
+    font-size: 80% !important;
+  }
+  .pro-dialog-panel .mat-dialog-content {
+    padding: 12px 16px !important;
+  }
+}
+
+/* ── Form Field Focus Color ── */
+.mat-form-field.mat-focused .mat-form-field-ripple {
+  background-color: var(--primary-dark) !important;
+}
+
+.mat-form-field.mat-focused .mat-form-field-label {
+  color: var(--primary-dark) !important;
+}
+
+/* Outline style (appearance="outline") */
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: var(--primary-dark) !important;
+}
+
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-label {
+  color: var(--primary-dark) !important;
+}
+
+/* Hover state behavior */
+.mat-form-field-appearance-outline:not(.mat-form-field-disabled):hover .mat-form-field-outline {
+  color: var(--primary-dark) !important;
+  opacity: 1 !important;
+}
+
+.mat-form-field-appearance-outline:not(.mat-form-field-disabled):hover .mat-form-field-outline-thick {
+  opacity: 1 !important;
+}
+
+/* ── Settings Menu Styling ── */
+.pro-settings-menu {
+  min-width: 180px !important;
+  border-radius: 12px !important;
+  margin-top: 8px !important;
+  overflow: hidden !important;
+}
+
+.menu-divider {
+  height: 1px;
+  background: rgba(0,0,0,0.06);
+  margin: 4px 0;
+}
+
+.logout-item span {
+  color: #f44336;
+  font-weight: 500;
+}
+/* ── Notification Menu Global Styles ── */
+.notification-menu {
+  min-width: 400px !important;
+  max-width: 450px !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  margin-top: 12px !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15) !important;
+  border: 1px solid var(--front-border) !important;
+}
+
+.notif-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--front-border);
+  background: var(--front-bg-sidenav);
+}
+
+.notif-header span {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--front-text-primary);
+  font-family: 'Sora', sans-serif;
+}
+
+.mark-read-btn {
+  font-size: 0.85rem !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-weight: 600 !important;
+}
+
+.notif-content {
+  max-height: 450px;
+  overflow-y: auto;
+  background: var(--front-bg-main);
+}
+
+.notif-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+  padding: 16px 20px !important;
+  border-bottom: 1px solid var(--front-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.notif-item:hover {
+  background: rgba(56, 189, 248, 0.04) !important;
+}
+
+.notif-item.unread {
+  background: rgba(56, 189, 248, 0.02);
+}
+
+.notif-icon-circle {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.notif-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.notif-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1e293b; /* Explicit dark color for readability */
+}
+
+.notif-message {
+  font-size: 0.85rem;
+  color: #475569; /* Explicit dark color for readability */
+  line-height: 1.5;
+}
+
+.dark-theme .notif-title {
+  color: #f8fafc;
+}
+
+.dark-theme .notif-message {
+  color: #94a3b8;
+}
+
+.notif-time {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.unread-dot {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--front-accent);
+  box-shadow: 0 0 0 2px white;
+}
+
+.dark-theme .unread-dot {
+  box-shadow: 0 0 0 2px var(--front-bg-main);
+}
+
+.notif-footer {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--front-border);
+  background: var(--front-bg-sidenav);
+}
+
+.notif-footer button {
+  width: 100%;
+  font-weight: 600;
+}
+
+.notif-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.notif-empty mat-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+  opacity: 0.2;
+  margin-bottom: 12px;
 }

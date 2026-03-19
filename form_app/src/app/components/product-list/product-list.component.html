@@ -1,0 +1,31 @@
+<div class="product-page">
+  <div class="page-header">
+    <h1>All Products</h1>
+    <p>Discover our premium selection of quality items.</p>
+  </div>
+
+  <div class="product-grid">
+    <mat-card class="product-card" *ngFor="let product of products" (click)="openDetails(product)">
+      <div class="image-wrapper">
+        <img mat-card-image [src]="product.imageUrl" [alt]="product.name">
+        <div class="category-badge">{{ product.category }}</div>
+      </div>
+      <mat-card-content>
+        <h2 class="product-name">{{ product.name }}</h2>
+        <div class="price-rating">
+          <span class="product-price">{{ product.price | currency }}</span>
+          <span class="product-rating">
+            <mat-icon>star</mat-icon>
+            {{ product.rating }}
+          </span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions class="card-actions">
+        <button mat-flat-button class="order-btn" (click)="addToCart(product, $event)">
+          <mat-icon>local_cafe</mat-icon>
+          Order Now
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

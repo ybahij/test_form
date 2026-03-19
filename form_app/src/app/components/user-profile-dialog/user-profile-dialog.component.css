@@ -1,0 +1,133 @@
+.profile-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 24px;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--front-bg-sidenav) 100%);
+  border-bottom: 1px solid var(--front-border);
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: var(--front-text-secondary);
+}
+
+.avatar-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background: #fff;
+}
+
+.edit-avatar-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  transform: scale(0.85);
+}
+
+.user-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--front-text-primary);
+  font-family: 'Sora', sans-serif;
+}
+
+.user-role {
+  font-size: 14px;
+  color: var(--front-text-secondary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.profile-content {
+  padding: 24px !important;
+  max-height: 60vh !important;
+  overflow-y: auto !important;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-item mat-icon {
+  color: var(--primary-dark);
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  margin-bottom: 4px;
+}
+
+.info-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--front-text-secondary);
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 14px;
+  color: var(--front-text-primary);
+  font-weight: 500;
+}
+
+.status-badge {
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.section-divider {
+  height: 1px;
+  background: var(--front-border);
+  margin: 24px 0;
+}
+
+.settings-preview h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--front-text-primary);
+  margin-bottom: 12px;
+  font-family: 'Sora', sans-serif;
+}
+
+mat-list-item {
+  height: 48px !important;
+  font-size: 14px !important;
+}
+
+mat-list-item mat-icon {
+  margin-right: 16px;
+  color: var(--front-text-secondary);
+}
+
+mat-slide-toggle {
+  margin-left: auto;
+}
+
+mat-dialog-actions {
+  padding: 16px 24px !important;
+  border-top: 1px solid var(--front-border);
+}

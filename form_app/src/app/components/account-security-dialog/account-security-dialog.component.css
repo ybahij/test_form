@@ -1,0 +1,134 @@
+.security-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 95vh;
+}
+
+.security-header {
+  padding: 24px 24px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--front-border);
+}
+
+.header-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+  color: var(--front-accent);
+}
+
+.title-group h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--front-text-primary);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--front-text-secondary);
+}
+
+.close-btn {
+  margin-left: auto;
+  color: var(--front-text-secondary);
+}
+
+mat-dialog-content {
+  padding: 24px !important;
+  margin: 0 !important;
+}
+
+.security-section {
+  padding-bottom: 24px;
+}
+
+.security-section:not(:first-child) {
+  padding-top: 24px;
+}
+
+.security-section h3 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--front-text-primary);
+}
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.new-passwords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.update-btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.two-fa-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.two-fa-section .section-text p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--front-text-secondary);
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(var(--bg-3-rgb), 0.05);
+  border-radius: 8px;
+  border: 1px solid var(--front-border);
+}
+
+.activity-item mat-icon {
+  color: var(--front-text-secondary);
+}
+
+.activity-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.device {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--front-text-primary);
+}
+
+.location {
+  font-size: 0.75rem;
+  color: var(--front-text-secondary);
+}
+
+.date {
+  font-size: 0.8rem;
+  color: var(--front-text-secondary);
+}
+
+/* Dark Theme Adjustments */
+:host-context(.dark-theme) .activity-item {
+  background: rgba(56, 189, 248, 0.03);
+}

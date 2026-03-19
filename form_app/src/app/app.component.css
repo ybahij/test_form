@@ -9,8 +9,9 @@
   width: 72px;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
   overflow-x: hidden;
-  background-color: var(--front-bg-sidenav);
-  border-right: 1px solid var(--front-border);
+  background-color: transparent !important;
+  border-right: 1px solid rgba(239, 235, 233, 0.1) !important;
+  padding-top: 64px; /* Offset for fixed toolbar */
 }
 
 .app-sidenav.is-expanded {
@@ -48,11 +49,13 @@ mat-nav-list a.mat-list-item {
   font-size: 14px;
   font-weight: 500;
   height: 40px !important;
+  border: 2px solid transparent; /* Prevent layout shift */
 }
 
 mat-nav-list a.mat-list-item:hover {
-  background-color: #f3f4f6 !important;
-  color: var(--front-text-primary) !important;
+  background-color: rgba(59, 130, 246, 0.08) !important;
+  color: var(--front-accent) !important;
+  border-color: var(--front-accent) !important;
 }
 
 mat-nav-list a.mat-list-item mat-icon {
@@ -67,9 +70,10 @@ mat-nav-list a.mat-list-item:hover mat-icon {
 }
 
 mat-nav-list a.mat-list-item.active-link {
-  background-color: #eff6ff !important;
+  background-color: rgba(56, 189, 248, 0.1) !important;
   color: var(--front-accent) !important;
   font-weight: 600;
+  border-left: 4px solid var(--front-accent);
 }
 
 mat-nav-list a.mat-list-item.active-link mat-icon {
@@ -95,10 +99,17 @@ mat-nav-list a.mat-list-item.active-link mat-icon {
   margin: 4px 12px !important;
   border-radius: 8px !important;
   transition: all 0.2s ease !important;
+  border: 2px solid transparent !important; /* Prevent layout shift */
 }
 
 ::ng-deep .sidenav-accordion mat-expansion-panel-header:hover {
-  background: #f3f4f6 !important;
+  background: rgba(59, 130, 246, 0.08) !important;
+  border-color: var(--front-accent) !important;
+}
+
+::ng-deep .sidenav-accordion mat-expansion-panel-header:hover mat-panel-title,
+::ng-deep .sidenav-accordion mat-expansion-panel-header:hover mat-panel-title mat-icon {
+  color: var(--front-accent) !important;
 }
 
 ::ng-deep .sidenav-accordion mat-panel-title {
@@ -132,6 +143,13 @@ mat-nav-list a.mat-list-item.active-link mat-icon {
   height: 36px !important;
   font-size: 13px !important;
   color: var(--front-text-secondary) !important;
+  border-left: 2px solid transparent;
+}
+
+.sub-list a.mat-list-item:hover {
+  background: transparent !important;
+  color: var(--front-accent) !important;
+  border-left: 2px solid var(--front-accent);
 }
 
 .nav-divider {
@@ -147,13 +165,17 @@ mat-nav-list a.mat-list-item.active-link mat-icon {
   flex-direction: column;
 }
 
-/* Top Toolbar - Pure White Front Style */
+/* Top Toolbar - Floating Transparent */
 .app-toolbar {
-  background-color: rgba(205, 212, 219, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(32, 19, 16, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--front-text-primary) !important;
-  border-bottom: 1px solid var(--front-border);
+  border-bottom: 1px solid rgba(239, 235, 233, 0.1);
   z-index: 1000;
   height: 64px;
   padding: 0 16px;
@@ -236,11 +258,11 @@ mat-nav-list a.mat-list-item.active-link mat-icon {
 
 /* Main Router Outlet Container */
 .page-container {
-  padding: 24px;
+  padding: 88px 24px 24px 24px; /* Top padding 64px (toolbar) + 24px so content starts under toolbar */
   overflow-y: auto;
-  height: calc(100vh - 64px);
+  height: 100vh;
   box-sizing: border-box;
-  background-color: #fcfcfc;
+  background-color: transparent !important; /* Expose body gradient */
 }
 
 /* Centering components icons for mini mode */
@@ -293,10 +315,26 @@ mat-nav-list a.mat-list-item.active-link mat-icon {
 .option-plate {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
-  color: #6b7280;
-  background: #f3f4f6;
+  color: var(--front-text-primary);
+  background: var(--front-border);
   padding: 2px 6px;
   border-radius: 4px;
+}
+
+.search-thumbnail {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sidenav-header h2 {
+  color: var(--front-text-primary);
+  margin: 0;
+  margin-left: 8px;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 ::ng-deep .mat-autocomplete-panel {
@@ -305,10 +343,36 @@ mat-nav-list a.mat-list-item.active-link mat-icon {
   margin-top: 0 !important;
   border: 1px solid var(--front-border) !important;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
-  background: white !important;
+  background: var(--front-bg-main) !important;
 }
 
 ::ng-deep .mat-option {
   height: 48px !important;
   line-height: 48px !important;
 }
+
+/* ── Mobile Layout Adjustments ── */
+@media (max-width: 768px) {
+  .app-toolbar {
+    padding: 0 8px;
+    height: 56px;
+  }
+  
+  .toolbar-brand {
+    margin-right: 8px;
+    font-size: 16px;
+  }
+  
+  .toolbar-search-container {
+    display: none; /* Hide on mobile to save space */
+  }
+
+  .page-container {
+    padding: 12px;
+    height: calc(100vh - 56px);
+  }
+  
+  .app-sidenav.is-expanded {
+    width: 280px; /* standard mobile drawer size */
+  }
+}
